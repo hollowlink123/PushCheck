@@ -1,3 +1,6 @@
+
+from pushcheck.git_checks import get_staged_files
+
 def find_suspicious_files(files):
 
     suspicious_files = []
@@ -63,6 +66,7 @@ def run_all_checks(files, project_path):
     large = find_large_files(files)
     readme = check_readme(files)
     gitignore = check_gitignore(files)
+    staged = get_staged_files(project_path)
 
     results = {
         "suspicious": suspicious,
@@ -70,5 +74,9 @@ def run_all_checks(files, project_path):
         "large": large,
         "readme": readme,
         "gitignore": gitignore,
+        "staged":staged
     }
     return results
+
+
+

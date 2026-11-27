@@ -106,6 +106,7 @@ def test_print_report(tmp_path, capsys):
         "large": [],
         "readme": True,
         "gitignore": True,
+        "staged":[]
     }
 
     print_report(results)

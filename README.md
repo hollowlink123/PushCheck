@@ -1,16 +1,17 @@
 # PushCheck
 
-A local Python CLI tool that checks your project for common issues before pushing it to GitHub.
+PushCheck is a local Python CLI tool that checks your project for common issues before you push it to GitHub. It helps you identify potentially problematic files and folders before publishing your project.
 
 ## Features
 
-- **Suspicious filenames:** Detects filenames such as `.env`, `credentials.json`, `secrets.json`, and `id_rsa`.
+- **Suspicious filenames:** Detects potentially sensitive filenames such as `.env`, `credentials.json`, `secrets.json`, and `id_rsa`.
 - **Generated folders:** Detects folders such as `__pycache__`, `node_modules`, `.venv`, `dist`, and `build`.
 - **Large files:** Flags files larger than 50 MB.
-- **README check:** Checks whether a project contains `README.md`.
-- **Gitignore check:** Checks whether a project contains `.gitignore`.
+- **README check:** Checks whether the project contains a `README.md` file.
+- **Gitignore check:** Checks whether the project contains a `.gitignore` file.
+- **Git staged files:** Lists files currently staged for commit in a Git repository.
 
-## How to use
+## How to Use
 
 1. Download or clone this repository.
 2. Make sure Python 3.10 or newer is installed.
@@ -22,9 +23,9 @@ python pushcheck.py
 ```
 
 5. Enter the path of the project you want to inspect.
-6. Review the warnings in the generated report.
+6. Review the warnings and staged-file information in the report.
 
-## Run tests
+## Run Tests
 
 Install pytest if it is not already installed:
 
@@ -41,8 +42,10 @@ python -m pytest
 ## Limitations
 
 - Suspicious-file detection checks filenames only, not file contents.
-- A warning does not necessarily mean a file contains sensitive information.
+- A suspicious filename does not necessarily mean the file contains sensitive information.
+- Git staged-file detection lists staged filenames; it does not inspect their contents.
 - PushCheck does not modify or delete scanned project files.
+- PushCheck does not block Git commits or pushes.
 - A clean report does not guarantee that a project is safe to publish.
 
 ## License

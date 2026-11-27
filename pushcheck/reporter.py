@@ -32,6 +32,11 @@ def print_report(results):
     else:
         print("WARNING:, .gitignore is missing")
 
+    staged_files = results["staged"]
+    print("staged files found", len(staged_files))
+    for file in staged_files:
+        print("staged:", file)
+
     suspicious_count = len(suspicious_files)
     genetrated_count = len(generated_folders)
     large_count = len(large_files)

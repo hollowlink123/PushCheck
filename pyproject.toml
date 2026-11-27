@@ -1,9 +1,17 @@
 [project]
 name = "pushcheck"
 version = "0.1.0"
-description = "A local CLI too for checking project files before GitHub pushes"
+description = "A local CLI tool for checking project files before GitHub pushes"
 requires-python = ">=3.10"
 dependencies =[]
+
+[buil-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pushcheck"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

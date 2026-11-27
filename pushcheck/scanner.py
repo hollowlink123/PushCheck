@@ -1,6 +1,3 @@
-from pathlib import Path
-
-
 # scan the project recursively and collect files
 def scan_project(project_path):
     files = []
