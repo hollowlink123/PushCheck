@@ -11,3 +11,4 @@ venv/
 *.egg-info/
 build/
 dist/
+.wakatime-project
