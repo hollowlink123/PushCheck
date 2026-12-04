@@ -1,9 +1,16 @@
-# scan the project recursively and collect files
+import os
+from pathlib import Path
+
+
 def scan_project(project_path):
     files = []
 
-    for item in project_path.rglob("*"):
-        if item.is_file():
-            files.append(item)
+    for root, dirs, filenames in os.walk(project_path):
+        if ".git" in dirs:
+            dirs.remove(".git")
+
+        for filename in filenames:
+            file_path = Path(root) / filename
+            files.append(file_path)
 
     return files

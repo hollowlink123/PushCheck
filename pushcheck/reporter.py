@@ -16,21 +16,23 @@ def print_report(results):
     large_files = results["large"]
     count = len(large_files)
     print("large files found:", count)
-    for file in large_files:
-        print("warning:", file)
+    for item in large_files:
+        file, file_size = item
+        file_size_mb = file_size / (1024 * 1024)
+        print(f"warning: {file} — {file_size_mb:.2f} MB")
 
     readme_exists = results["readme"]
-    if readme_exists == True:
+    if readme_exists:
         print("README.md found")
     else:
-        print("WARNING:, readme.md is missing")
+        print("WARNING: readme.md is missing")
 
     gitignore_exists = results["gitignore"]
 
-    if gitignore_exists == True:
+    if gitignore_exists:
         print(".gitignore found")
     else:
-        print("WARNING:, .gitignore is missing")
+        print("WARNING: .gitignore is missing")
 
     staged_files = results["staged"]
     print("staged files found", len(staged_files))
@@ -38,20 +40,20 @@ def print_report(results):
         print("staged:", file)
 
     suspicious_count = len(suspicious_files)
-    genetrated_count = len(generated_folders)
+    generated_count = len(generated_folders)
     large_count = len(large_files)
 
     readme_warning = 0
-    if readme_exists == False:
+    if not readme_exists:
         readme_warning = 1
 
     gitignore_warning = 0
-    if gitignore_exists == False:
+    if not gitignore_exists:
         gitignore_warning = 1
 
     total_warnings = (
         suspicious_count
-        + genetrated_count
+        + generated_count
         + large_count
         + readme_warning
         + gitignore_warning
