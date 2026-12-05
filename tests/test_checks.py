@@ -242,3 +242,19 @@ def test_check_gitignore_ignores_nested_gitignore(tmp_path):
     result = check_gitignore(files, tmp_path)
 
     assert result is False
+
+
+def test_find_generated_folders_skips_git(tmp_path):
+    git_folder = tmp_path / ".git"
+    git_folder.mkdir()
+
+    git_generated_folders = git_folder / "node_modules"
+    git_generated_folders.mkdir()
+
+    normal_generted_folder = tmp_path / "node_modules"
+    normal_generted_folder.mkdir()
+
+    results = find_generated_folders(tmp_path)
+
+    assert normal_generted_folder in results
+    assert git_generated_folders not in results

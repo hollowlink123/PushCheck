@@ -26,6 +26,9 @@ def find_generated_folders(project_path):
     generated_names = ["node_modules", "__pycache__", ".venv", "dist", "build"]
 
     for root, dirs, filenames in os.walk(project_path):
+        if ".git" in dirs:
+            dirs.remove(".git")
+
         generated_dirs = []
         for name in dirs:
             if name in generated_names:
