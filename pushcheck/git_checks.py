@@ -13,12 +13,12 @@ def get_staged_files(project_path):
             timeout=10,
         )
     except FileNotFoundError:
-        return []
+        return None
     except subprocess.TimeoutExpired:
-        return []
+        return None
 
     if result.returncode != 0:
-        return []
+        return None
     output = result.stdout
     staged_files = output.splitlines()
 

@@ -9,9 +9,9 @@ from pushcheck.git_checks import (
 from pathlib import Path
 
 
-def test_non_git_returns_empty_list(tmp_path):
+def test_non_git_returns_none(tmp_path):
     result = get_staged_files(tmp_path)
-    assert result == []
+    assert result is None
 
 
 def test_staged_file_is_returned(tmp_path):
@@ -35,14 +35,13 @@ def test_staged_file_is_returned(tmp_path):
     assert "example.txt" in result
 
 
-def test_timeout_returns_empty_list(tmp_path, monkeypatch):
+def test_timeout_returns_none(tmp_path, monkeypatch):
     def fake_run(*args, **kwargs):
-
         raise subprocess.TimeoutExpired(cmd=args[0], timeout=10)
 
     monkeypatch.setattr(subprocess, "run", fake_run)
     result = get_staged_files(tmp_path)
-    assert result == []
+    assert result is None
 
 
 def test_inspect_repository_with_valid_git_repo(tmp_path):
@@ -376,48 +375,6 @@ def test_inspect_working_tree_merge_conflict(tmp_path):
     assert result["untracked_files"] == []
     assert result["deleted_files"] == []
     assert result["renamed_files"] == []
-
-
-# def test_outgoing_commits_with_upstream(tmp_path):
-#     repo_dir = tmp_path / "my_git_repo"
-#     repo_dir.mkdir()
-
-#     subprocess.run(["git", "init", "-b", "main"], cwd=repo_dir, check=True)
-
-#     sample_file = repo_dir / "sample.txt"
-#     sample_file.write_text("a new file")
-
-#     subprocess.run(["git", "add", "sample.txt"], cwd=repo_dir, check=True)
-
-#     subprocess.run(
-#         [
-#             "git",
-#             "-c",
-#             "user.name=Test User",
-#             "-c",
-#             "user.email=test@example.com",
-#             "commit",
-#             "-m",
-#             "main chage",
-#         ],
-#         cwd=repo_dir,
-#         check=True,
-#     )
-
-#     remote_dir = tmp_path / "remote_repo.git"
-#     remote_dir.mkdir()
-
-#     subprocess.run(["git", "init", "--bare"], cwd=remote_dir, check=True)
-
-#     subprocess.run(
-#         ["git", "remote", "add", "origin", str(remote_dir)], cwd=repo_dir, check=True
-#     )
-#     subprocess.run(["git", "push", "-u", "origin", "main"], cwd=repo_dir, check=True)
-
-#     result = inspect_outgoing_commits(repo_dir)
-
-#     assert result is not None
-#     assert result == {"upstream_branch": "origin/main", "outgoing_commit_count": 0, "outgoing_changed_files": []}
 
 
 def test_outgoing_commits_without_upstream(tmp_path):

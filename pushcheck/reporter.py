@@ -85,9 +85,12 @@ def print_report(results):
     print()
 
     staged_files = results["staged"]
-    print("staged files found", len(staged_files))
-    for file in staged_files:
-        print("staged:", file)
+    if staged_files is None:
+        print("Staged-file information is unavailable")
+    else:
+        print("Staged files found:", len(staged_files))
+        for file in staged_files:
+            print("staged:", file)
 
     print("\n3. PROJECT CHECKS")
     print("-" * 40)

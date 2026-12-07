@@ -116,8 +116,6 @@ def test_find_large_files(tmp_path):
     assert large_file[1][1] == 80 * 1024 * 1024
     assert large_file[2][1] == 51 * 1024 * 1024
 
-    # assert large_files in large_file
-
 
 def test_find_large_files_skips_inaccessible_file(tmp_path):
     inaccessible_file = Mock()
