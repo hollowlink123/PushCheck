@@ -18,11 +18,12 @@ def main():
     if validate_result is False:
         return
 
-    print("Ready to scann project")
+    print("\nProject validated successfully.")
+    print("Starting project scan...\n")
 
     files = scan_project(project_path)
 
-    print("files found:", len(files))
+    print(f"Files discovered: {len(files)}")
 
     result = run_all_checks(files, project_path)
     print_report(result)

@@ -1,4 +1,9 @@
-from pushcheck.git_checks import get_staged_files
+from pushcheck.git_checks import (
+    get_staged_files,
+    inspect_repository,
+    inspect_working_tree,
+    inspect_outgoing_commits,
+)
 import os
 from pathlib import Path
 
@@ -82,6 +87,9 @@ def run_all_checks(files, project_path):
     readme = check_readme(files, project_path)
     gitignore = check_gitignore(files, project_path)
     staged = get_staged_files(project_path)
+    repository_info = inspect_repository(project_path)
+    working_tree = inspect_working_tree(project_path)
+    outgoing_info = inspect_outgoing_commits(project_path)
 
     results = {
         "suspicious": suspicious,
@@ -90,5 +98,8 @@ def run_all_checks(files, project_path):
         "readme": readme,
         "gitignore": gitignore,
         "staged": staged,
+        "repository_info": repository_info,
+        "working_tree": working_tree,
+        "outgoing_info": outgoing_info,
     }
     return results

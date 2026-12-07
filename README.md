@@ -1,29 +1,55 @@
 # PushCheck
 
-PushCheck is a local Python CLI tool that checks your project for common issues before you push it to GitHub. It helps you identify potentially problematic files and folders before publishing your project.
+PushCheck is a local Python CLI tool that helps developers inspect their projects before pushing changes to GitHub. It checks for potentially problematic files and folders, examines Git repository status, and displays findings in a terminal report.
+
+PushCheck is read-only: it reports information and warnings without modifying project files or performing Git operations that change repository state
 
 ## Features
 
-- **Suspicious filenames:** Detects potentially sensitive filenames such as `.env`, `credentials.json`, `secrets.json`, and `id_rsa`.
-- **Generated folders:** Detects folders such as `__pycache__`, `node_modules`, `.venv`, `dist`, and `build`.
+1. Project Inspection
+
+- **Suspicious filenames:** Detects potentially sensitive filenames such as `.env`, `.env.*`, `credentials.json`, `secrets.json`, and `id_rsa`.
+- **Generated folders:** Identifies generated directories `__pycache__`, `node_modules`, `.venv`, `dist`, and `build`.
 - **Large files:** Flags files larger than 50 MB.
-- **README check:** Checks whether the project contains a `README.md` file.
-- **Gitignore check:** Checks whether the project contains a `.gitignore` file.
-- **Git staged files:** Lists files currently staged for commit in a Git repository.
+- **README check:** Checks whether a root-level `README.md` file exists.
+- **Gitignore check:** Checks whether a root-level `.gitignore` file exists.
+- **Directory scanning:** Recursively discovers project files while skipping .git and known generated directories.
 
-## How to Use
+2. Git Inspection
 
-1. Download or clone this repository.
-2. Make sure Python 3.10 or newer is installed.
-3. Open a terminal in the PushCheck folder.
-4. Run:
+- **Repository detection**: Checks whether the selected project is a Git repository.
+- **Repository Information**: Reports the repository root, current branch, and branch status, including detached HEAD status.
+- **Working-tree Inspection**: Identifies unstaged, untracked, deleted, renamed and conflicted files.
+- **Staged-file Inspection**: Lists files currently staged for commit.
+- **Upstream detection**: Checks whether the current branch has an upstream branch configured.
+- **Outgoing Commits**: Reports the number of commits ahead of the upstream branch and lists files changed in those commits.
+- **Missing upstream warning**: Reports when an upstream branch is not configured.
+
+3. Terminal Report
+
+Displays project inspection results and Git information in a structured terminal report.
+
+Warnings include suspicious filenames, generated folders, large files, missing README, .gitignore files, merge conflicts and missing upstream configuration.
+
+## Requirements
+- Python 3.10 or newer.
+- Git for Git inspection features.
+
+PushCheck uses Python's standard library for its main functionality and does not require additional runtime packages.
+
+## How to use
+
+1. Clone or download the repository.
+2. Open a terminal in the Pushcheck directory
+3. Run the program.
 
 ```bash
 python pushcheck.py
 ```
+4. Enter the path of the project you want to inspect.
+5. Review the terminal report.
 
-5. Enter the path of the project you want to inspect.
-6. Review the warnings and staged-file information in the report.
+PushCheck can inspect projects that are not Git repositories. However,   Git-specific information will be unavailable for those projects.
 
 ## Run Tests
 
@@ -32,8 +58,7 @@ Install pytest if it is not already installed:
 ```bash
 python -m pip install pytest
 ```
-
-Run the tests:
+Run the test suite
 
 ```bash
 python -m pytest
@@ -41,12 +66,11 @@ python -m pytest
 
 ## Limitations
 
-- Suspicious-file detection checks filenames only, not file contents.
-- A suspicious filename does not necessarily mean the file contains sensitive information.
-- Git staged-file detection lists staged filenames; it does not inspect their contents.
-- PushCheck does not modify or delete scanned project files.
-- PushCheck does not block Git commits or pushes.
-- A clean report does not guarantee that a project is safe to publish.
+- Suspicious-file detection checks filenames, not file contents.
+- Generated-folder detection uses a predefined list of directory names.
+- Large-file detection uses a fixed threshold of 50 MB.
+- Git inspection reports filenames and repository status, not file contents. Some Git information requires an upstream branch.
+- PushCheck is read-only. It does not modify project files or perform Git operations such as staging, committing or pushing.
 
 ## License
 

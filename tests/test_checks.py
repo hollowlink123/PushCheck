@@ -190,6 +190,9 @@ def test_print_report(tmp_path, capsys):
         "readme": True,
         "gitignore": True,
         "staged": [],
+        "repository_info": None,
+        "outgoing_info": None,
+        "working_tree": None,
     }
 
     print_report(results)
@@ -202,6 +205,34 @@ def test_print_report(tmp_path, capsys):
     assert "Suspicious files" in output
     assert "large_file.bin" in output
     assert "MB" in output
+    assert "Working-tree information is unavailable" in output
+
+
+def test_print_report_no_upstream(capsys):
+    results = {
+        "suspicious": [],
+        "generated": [],
+        "large": [],
+        "readme": True,
+        "gitignore": True,
+        "staged": [],
+        "repository_info": None,
+        "outgoing_info": {"status": "no_upstream"},
+        "working_tree": {
+            "unstaged_files": [],
+            "untracked_files": [],
+            "deleted_files": [],
+            "renamed_files": [],
+            "conflicted_files": [],
+        },
+    }
+
+    print_report(results)
+    captured = capsys.readouterr()
+    output = captured.out
+
+    assert "No upstream branch configured" in output
+    assert "Total warnings: 1" in output
 
 
 def test_check_readme_missing(tmp_path):

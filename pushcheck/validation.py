@@ -30,6 +30,4 @@ def validate_project_path(project_path):
         print("error:path is not in ths folder")
 
         return False
-
-    print("project folder is validated succesfully")
     return True
