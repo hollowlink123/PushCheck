@@ -4,6 +4,18 @@ PushCheck is a local Python CLI tool that helps developers inspect their project
 
 PushCheck is read-only: it reports information and warnings without modifying project files or performing Git operations that change repository state
 
+## Demo
+
+The following two screenshorts show the complete Pushcheck terminal report
+
+**Part 1**
+
+![PushCheck Demo Part 1](docs/demo-1.png)
+
+**Part 2**
+
+![PushCheck Demo Part 2](docs/demo-2.png)
+
 ## Features
 
 1. Project Inspection
@@ -13,7 +25,7 @@ PushCheck is read-only: it reports information and warnings without modifying pr
 - **Large files:** Flags files larger than 50 MB.
 - **README check:** Checks whether a root-level `README.md` file exists.
 - **Gitignore check:** Checks whether a root-level `.gitignore` file exists.
-- **Directory scanning:** Recursively discovers project files while skipping .git and known generated directories.
+- **Directory scanning:** Recursively discovers project files while skipping `.git` and known generated directories.
 
 2. Git Inspection
 
@@ -36,6 +48,13 @@ Warnings include suspicious filenames, generated folders, large files, missing R
 - Git for Git inspection features.
 
 PushCheck uses Python's standard library for its main functionality and does not require additional runtime packages.
+
+## Build With
+
+- **Python**: Main programming language.
+- **Python Standard Library**: Used for file handling,directry scanning,path validation and running Git commands.
+- **Git**: Used tto inspect repository information and file status.
+- **pytest**: Used for automated testing.
 
 ## How to use
 
@@ -72,6 +91,11 @@ python -m pytest
 - Git inspection reports filenames and repository status, not file contents. Some Git information requires an upstream branch.
 - PushCheck is read-only. It does not modify project files or perform Git operations such as staging, committing or pushing.
 
-## License
+## Contributing
 
-MIT
+Contributions, bug reports and feature suggestions are welcome.
+you can open an issue to report a poblem or suggest an improvement. You can also submit a pull request with changes.
+
+## License
+This project is licensed under the MIT License. See the `LICENSE` file for details
+
