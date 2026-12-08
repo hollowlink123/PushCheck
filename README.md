@@ -6,7 +6,7 @@ PushCheck is read-only: it reports information and warnings without modifying pr
 
 ## Demo
 
-The following two screenshorts show the complete Pushcheck terminal report
+The following two screenshots show the complete PushCheck terminal report
 
 **Part 1**
 
@@ -49,14 +49,15 @@ Warnings include suspicious filenames, generated folders, large files, missing R
 
 PushCheck uses Python's standard library for its main functionality and does not require additional runtime packages.
 
-## Build With
+## Built With
 
 - **Python**: Main programming language.
-- **Python Standard Library**: Used for file handling,directry scanning,path validation and running Git commands.
-- **Git**: Used tto inspect repository information and file status.
+- **Python Standard Library**: Used for file
+handling ,directry scanning, path validation and running Git commands.
+- **Git**: Used to inspect repository information and file status.
 - **pytest**: Used for automated testing.
 
-## How to use
+## How to Use
 
 1. Clone or download the repository.
 2. Open a terminal in the Pushcheck directory
@@ -97,5 +98,5 @@ Contributions, bug reports and feature suggestions are welcome.
 you can open an issue to report a poblem or suggest an improvement. You can also submit a pull request with changes.
 
 ## License
-This project is licensed under the MIT License. See the `LICENSE` file for details
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details
 
